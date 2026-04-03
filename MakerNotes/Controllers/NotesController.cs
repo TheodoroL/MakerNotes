@@ -25,12 +25,17 @@ namespace MakerNotes.Controllers
         }
 
         [HttpPost]
-        public async Task<IActionResult> CreateTask([FromBody] NoteDto note)
+        public async Task<IActionResult> CreateTask([FromBody] NoteReqDto note)
         {
             try
             {
                 var createdNote = await _noteService.CreateAsync(note.ToNoteModel());
-                return Created();
+
+                return CreatedAtAction(
+                    nameof(GetByIdNote),
+                    new { id = createdNote.Id },
+                    createdNote.ToNotesDto()
+                );
             }
             catch (Exception ex)
             {
